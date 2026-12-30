@@ -12,6 +12,7 @@ import {
   FaPhoneAlt,
   FaArrowRight,
   FaMapMarkerAlt,
+  FaExternalLinkAlt,
 } from 'react-icons/fa';
 import { SiExpress, SiMongodb } from 'react-icons/si';
 
@@ -52,6 +53,15 @@ const PROJECTS = [
     description:
       'A backend REST API project handling data and server-side logic, built with Node.js and Express.',
     tags: ['Node.js', 'Express'],
+  },
+  {
+    title: 'College Management Portal',
+    description:
+      'A web-based college management system designed to manage students, faculty, departments, attendance, fees and examinations.',
+    tags: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    live: 'https://college-management-portal-tau.vercel.app/',
+    livePrimary: true,
+    source: 'https://github.com/Vishwa456412/college-management-portal',
   },
 ];
 
@@ -147,6 +157,11 @@ function App() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a className="nav-link" href="/resume.html" target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              </li>
             </ul>
             <a
               className="nav-cta"
@@ -200,6 +215,9 @@ function App() {
                   }}
                 >
                   Contact me
+                </a>
+                <a className="btn btn-outline" href="/resume.html" target="_blank" rel="noopener noreferrer">
+                  View resume
                 </a>
               </div>
               <div className="hero-socials">
@@ -407,6 +425,32 @@ function App() {
                       </span>
                     ))}
                   </div>
+                  {(project.live || project.source) && (
+                    <div className="project-links">
+                      {project.live && (
+                        <a
+                          className={`project-link ${project.livePrimary ? 'project-link-primary' : ''}`}
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Live Demo
+                          <FaExternalLinkAlt aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.source && (
+                        <a
+                          className="project-link"
+                          href={project.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <FaGithub aria-hidden="true" />
+                          Source code
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
