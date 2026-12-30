@@ -63,15 +63,6 @@ const PROJECTS = [
   source: 'https://github.com/Vishwa456412/college-management-portal',
   livePrimary: true,
 },
-  {
-    title: 'College Management Portal',
-    description:
-      'A web-based college management system designed to manage students, faculty, departments, attendance, fees and examinations.',
-    tags: ['React', 'Node.js', 'Express.js', 'MongoDB'],
-    live: 'https://college-management-portal-tau.vercel.app/',
-    livePrimary: true,
-    source: 'https://github.com/Vishwa456412/college-management-portal',
-  },
 ];
 
 function App() {
